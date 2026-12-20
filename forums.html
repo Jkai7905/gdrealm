@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GDRealm — Forums</title>
+    <link rel="icon" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Quicksand:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="featuredlvl.html">Featured Levels</a></li>
+        <li><a href="dailychl.html">Daily Challenge</a></li>
+      </ul>
+    </nav>
+    <main>
+      <h1>GDRealm Forums</h1>
+      <p>
+        Talk about levels, building tips, and Geometry Dash ideas with other
+        players.
+      </p>
+      <section>
+        <h2>Discussion Topics</h2>
+        <ul>
+          <li>Level Building &amp; Triggers</li>
+          <li>Mod &amp; Texture Pack Chat</li>
+          <li>General Geometry Dash Talk</li>
+        </ul>
+      </section>
+      <section>
+        <h1>GDRealm Forums</h1>
+        <p>Start a thread or check out what builders are talking about.</p>
+        <div class="account-box">
+          <label for="username-input">Username</label>
+          <input
+            id="username-input"
+            type="text"
+            placeholder="Guest"
+            maxlength="24"
+          />
+          <button id="save-user-btn" type="button">Set Name</button>
+          <span id="current-user">Posting as: Guest</span>
+        </div>
+
+        <form id="post-form">
+          <label for="post-title">Topic Title</label><br />
+          <input id="post-title" type="text" required /><br /><br />
+
+          <label for="post-body">Message</label><br />
+          <textarea id="post-body" rows="3" required></textarea><br /><br />
+
+          <button type="submit">Post Topic</button>
+        </form>
+      </section>
+
+      <section id="forum-list">
+        <h2>Recent Topics</h2>
+        <ul class="topic-list">
+          <li class="topic-item">
+            <button class="topic-toggle" type="button">
+              <strong>Best sync tricks for speed portals?</strong>
+              <span
+                >How do you line up glow and pulses during 2x or 3x speed?</span
+              >
+            </button>
+            <div class="replies-box" hidden>
+              <ul class="reply-list"></ul>
+              <form class="reply-form">
+                <input
+                  class="reply-input"
+                  type="text"
+                  placeholder="Write a reply..."
+                  required
+                />
+                <button type="submit">Reply</button>
+              </form>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <script>
+        const form = document.getElementById("post-form");
+        const topicList = document.querySelector(".topic-list");
+
+        function createTopicElement(title, body) {
+          const item = document.createElement("li");
+          item.className = "topic-item";
+
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "topic-toggle";
+
+          const heading = document.createElement("strong");
+          heading.textContent = title;
+
+          const text = document.createElement("span");
+          text.textContent = body;
+
+          toggle.appendChild(heading);
+          toggle.appendChild(text);
+
+          const repliesBox = document.createElement("div");
+          repliesBox.className = "replies-box";
+          repliesBox.hidden = true;
+
+          const replyList = document.createElement("ul");
+          replyList.className = "reply-list";
+
+          const replyForm = document.createElement("form");
+          replyForm.className = "reply-form";
+
+          const replyInput = document.createElement("input");
+          replyInput.type = "text";
+          replyInput.className = "reply-input";
+          replyInput.placeholder = "Write a reply...";
+          replyInput.required = true;
+
+          const replyBtn = document.createElement("button");
+          replyBtn.type = "submit";
+          replyBtn.textContent = "Reply";
+
+          replyForm.appendChild(replyInput);
+          replyForm.appendChild(replyBtn);
+          repliesBox.appendChild(replyList);
+          repliesBox.appendChild(replyForm);
+
+          item.appendChild(toggle);
+          item.appendChild(repliesBox);
+          return item;
+        }
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const title = document.getElementById("post-title").value.trim();
+          const body = document.getElementById("post-body").value.trim();
+          if (!title || !body) return;
+
+          topicList.prepend(createTopicElement(title, body));
+          form.reset();
+        });
+
+        topicList.addEventListener("click", function (event) {
+          const toggle = event.target.closest(".topic-toggle");
+          if (!toggle) return;
+
+          const item = toggle.closest(".topic-item");
+          const repliesBox = item.querySelector(".replies-box");
+          repliesBox.hidden = !repliesBox.hidden;
+        });
+
+        topicList.addEventListener("submit", function (event) {
+          if (!event.target.classList.contains("reply-form")) return;
+          event.preventDefault();
+
+          const input = event.target.querySelector(".reply-input");
+          const text = input.value.trim();
+          if (!text) return;
+
+          const replyList = event.target
+            .closest(".replies-box")
+            .querySelector(".reply-list");
+          const replyItem = document.createElement("li");
+          replyItem.textContent = text;
+          replyList.appendChild(replyItem);
+
+          input.value = "";
+        });
+      </script>
+
+      <script>
+        const form = document.getElementById("post-form");
+        const list = document.querySelector("#forum-list ul");
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const title = document.getElementById("post-title").value.trim();
+          const body = document.getElementById("post-body").value.trim();
+          if (!title || !body) return;
+
+          const item = document.createElement("li");
+          const heading = document.createElement("strong");
+          const text = document.createElement("p");
+
+          heading.textContent = title;
+          text.textContent = body;
+
+          item.appendChild(heading);
+          item.appendChild(text);
+          list.prepend(item);
+
+          form.reset();
+        });
+      </script>
+    </main>
+    <footer>
+      <p>GDRealm — A custom community hub for Geometry Dash players.</p>
+    </footer>
+  </body>
+</html>

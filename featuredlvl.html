@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GDRealm — Featured Levels</title>
+    <link rel="icon" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Quicksand:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="featuredlvl.html">Featured Levels</a></li>
+        <li><a href="dailychl.html">Daily Challenge</a></li>
+      </ul>
+    </nav>
+    <main>
+      <h1>Featured Levels</h1>
+      <p>Spotlight levels picked for GDRealm</p>
+      <section>
+        <h2>Level Picks</h2>
+        <div class="filter-bar">
+          <button class="filter-btn" type="button" data-filter="all">
+            All
+          </button>
+          <button class="filter-btn" type="button" data-filter="Demon">
+            Demon
+          </button>
+          <button class="filter-btn" type="button" data-filter="Non-Demon">
+            Non-Demon
+          </button>
+          <button class="filter-btn" type="button" data-filter="Platformer">
+            Platformer
+          </button>
+        </div>
+        <ul id="featured-list" class="featured-grid"></ul>
+      </section>
+    </main>
+    <footer>
+      <p>GDRealm — A custom community hub for Geometry Dash players.</p>
+    </footer>
+
+    <script>
+      const levels = [
+        {
+          name: "Death Moon",
+          creator: "Caustic",
+          id: "8660411",
+          meta: "XL • Demon • Cursed Gauntlet #5",
+          tag: "Demon",
+        },
+        {
+          name: "White Space",
+          creator: "Xender Game",
+          id: "77292103",
+          meta: "XL • Demon",
+          tag: "Demon",
+        },
+        {
+          name: "Between Worlds",
+          creator: "xXLOCOXx",
+          id: "93878047",
+          meta: "XL • 5★ • Portal Gauntlet #3",
+          tag: "Non-Demon",
+        },
+        {
+          name: "Change of Scene",
+          creator: "bli",
+          id: "90475473",
+          meta: "XL • Demon • Split Gauntlet #5",
+          tag: "Demon",
+        },
+        {
+          name: "Crop Circles",
+          creator: "flash",
+          id: "95241558",
+          meta: "Long • 7★",
+          tag: "Non-Demon",
+        },
+        {
+          name: "Unity",
+          creator: "TriAxis",
+          id: "12057578",
+          meta: "Long • 8★",
+          tag: "Non-Demon",
+        },
+        {
+          name: "Lonely travel",
+          creator: "FunnyGame",
+          id: "17924880",
+          meta: "XL • Demon",
+          tag: "Demon",
+        },
+        {
+          name: "B",
+          creator: "motleyorc",
+          id: "34085027",
+          meta: "Long • Demon",
+          tag: "Demon",
+        },
+        {
+          name: "WELL RESTED",
+          creator: "100foxes",
+          id: "83444471",
+          meta: "Long • Demon",
+          tag: "Demon",
+        },
+        {
+          name: "Nine Circles",
+          creator: "Zobros",
+          id: "4284013",
+          meta: "Long • Demon",
+          tag: "Demon",
+        },
+        {
+          name: "Tabasco",
+          creator: "talia",
+          id: "75603568",
+          meta: "Long • Demon • Inferno Gauntlet #3",
+          tag: "Demon",
+        },
+        {
+          name: "PXTTXRN SXXKXR",
+          creator: "Viot",
+          id: "81391957",
+          meta: "Long • Demon",
+          tag: "Demon",
+        },
+        {
+          name: "HOW",
+          creator: "Spu7Nix",
+          id: "63395980",
+          meta: "Long • 3★",
+          tag: "Non-Demon",
+        },
+        {
+          name: "Hungry Humphrey",
+          creator: "KrmaL",
+          id: "37932491",
+          meta: "XL • 4★",
+          tag: "Non-Demon",
+        },
+        {
+          name: "Revolution",
+          creator: "FunnyGame",
+          id: "2915652",
+          meta: "Long • 7★",
+          tag: "Non-Demon",
+        },
+        {
+          name: "STARPUNK",
+          creator: "Ferdefunky",
+          id: "63087691",
+          meta: "XL • Demon",
+          tag: "Demon",
+        },
+        {
+          name: "AIR SUPPLY",
+          creator: "100foxes",
+          id: "78945916",
+          meta: "XL • Demon",
+          tag: "Demon",
+        },
+        {
+          name: "ReTraY",
+          creator: "DiMaViKuLov26",
+          id: "6508283",
+          meta: "Long • 2★ • Alpha Pack #3",
+          tag: "Non-Demon",
+        },
+        {
+          name: "Afterlife",
+          creator: "nasgubb",
+          id: "89521875",
+          meta: "Long • 3★ • Discord Gauntlet #1",
+          tag: "Non-Demon",
+        },
+        {
+          name: "Fiji",
+          creator: "nasgubb",
+          id: "31930042",
+          meta: "XL • 4★",
+          tag: "Non-Demon",
+        },
+        {
+          name: "Rush",
+          creator: "DHaner",
+          id: "91791295",
+          meta: "Long • 4★ • Power Gauntlet #1",
+          tag: "Non-Demon",
+        },
+        {
+          name: "WHAT",
+          creator: "Spu7Nix",
+          id: "95174837",
+          meta: "Long • 5★",
+          tag: "Non-Demon",
+        },
+        {
+          name: "SLAM",
+          creator: "rafer",
+          id: "43908596",
+          meta: "Long • 7★ • Monster Gauntlet #1",
+          tag: "Non-Demon",
+        },
+        {
+          name: "Mashup",
+          creator: "Jayuff",
+          id: "54724490",
+          meta: "XL • 6★",
+          tag: "Non-Demon",
+        },
+        {
+          name: "The Clouds Give Way",
+          creator: "Subwoofer",
+          id: "71645931",
+          meta: "XL • Demon",
+          tag: "Demon",
+        },
+        {
+          name: "GLORIOUS FORTRESS",
+          creator: "Jambriee",
+          id: "95436164",
+          meta: "XL • Demon",
+          tag: "Demon",
+        },
+        {
+          name: "Quarion",
+          creator: "zejoant",
+          id: "106866157",
+          meta: "Platformer • Demon",
+          tag: "Platformer",
+        },
+        {
+          name: "Bloodbath",
+          creator: "Riot",
+          id: "10565740",
+          meta: "Long • Demon",
+          tag: "Demon",
+        },
+        {
+          name: "interlude",
+          creator: "wiktord",
+          id: "88982532",
+          meta: "XL • 2★",
+          tag: "Non-Demon",
+        },
+        {
+          name: "Snow flies in Fog",
+          creator: "DeniPol",
+          id: "90475659",
+          meta: "XL • 4★",
+          tag: "Non-Demon",
+        },
+      ];
+
+      const featuredList = document.getElementById("featured-list");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+
+      levels.forEach(function (level) {
+        const item = document.createElement("li");
+        item.className = "level-card";
+        item.setAttribute("data-tag", level.tag);
+
+        const title = document.createElement("strong");
+        title.textContent = `${level.name} (ID: ${level.id})`;
+
+        const details = document.createElement("span");
+        details.textContent = `By ${level.creator} • ${level.meta}`;
+
+        item.appendChild(title);
+        item.appendChild(details);
+        featuredList.appendChild(item);
+      });
+
+      filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          const selected = button.getAttribute("data-filter");
+          const cards = featuredList.querySelectorAll(".level-card");
+
+          cards.forEach(function (card) {
+            const tag = card.getAttribute("data-tag");
+            card.hidden = selected !== "all" && tag !== selected;
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

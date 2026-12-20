@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Challenge — GDRealm</title>
+    <link rel="icon" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Quicksand:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav>
+      <a class="brand" href="index.html">GDRealm</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="forums.html">Forums</a></li>
+        <li><a href="featuredlvl.html">Featured</a></li>
+        <li><a href="dailychl.html">Daily</a></li>
+      </ul>
+    </nav>
+
+    <section>
+      <h1>Daily Challenge</h1>
+      <p>Check out today's challenge and track your runs.</p>
+
+      <div class="challenge-card">
+        <h2 id="challenge-title">Loading Daily Challenge...</h2>
+        <p id="challenge-meta">Checking GDBrowser...</p>
+        <p id="challenge-status">Status: Not Completed</p>
+        <button id="toggle-complete-btn" type="button">Mark Completed</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Run Notes</h2>
+      <form id="note-form">
+        <label for="run-note">Add a note or attempt count</label><br />
+        <input
+          id="run-note"
+          type="text"
+          placeholder="Example: 22 attempts, clean ship part"
+          required
+        />
+        <button type="submit">Save Note</button>
+      </form>
+      <ul id="note-list"></ul>
+    </section>
+
+    <footer>
+      2026; GDRealm — Levels, mods, editor tips, and daily challenges.
+    </footer>
+
+    <script>
+      const toggleBtn = document.getElementById("toggle-complete-btn");
+      const statusText = document.getElementById("challenge-status");
+      const noteForm = document.getElementById("note-form");
+      const noteList = document.getElementById("note-list");
+      const challengeTitle = document.getElementById("challenge-title");
+      const challengeMeta = document.getElementById("challenge-meta");
+
+      let completed = false;
+
+      async function loadDaily() {
+        try {
+          const res = await fetch("https://gdbrowser.com/api/daily");
+          if (!res.ok) {
+            throw new Error("HTTP status " + res.status);
+          }
+
+          const level = await res.json();
+          const title = level.name || "Daily Level";
+          const idText = level.id ? ` (ID: ${level.id})` : "";
+          const author = level.author || "Unknown";
+          const diff = level.difficulty ? ` • ${level.difficulty}` : "";
+
+          challengeTitle.textContent = title + idText;
+          challengeMeta.textContent = `Creator: ${author}${diff}`;
+        } catch (err) {
+          console.warn("GDBrowser unavailable:", err);
+          challengeTitle.textContent = "Daily Challenge (Offline Mode)";
+          challengeMeta.textContent =
+            "GDBrowser returned 403. You can still toggle completion and save run notes below.";
+        }
+      }
+
+      loadDaily();
+
+      toggleBtn.addEventListener("click", function () {
+        completed = !completed;
+        statusText.textContent = completed
+          ? "Status: Completed"
+          : "Status: Not Completed";
+        toggleBtn.textContent = completed
+          ? "Mark Not Completed"
+          : "Mark Completed";
+      });
+
+      noteForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const input = document.getElementById("run-note");
+        const text = input.value.trim();
+        if (!text) return;
+
+        const li = document.createElement("li");
+        li.textContent = text;
+        noteList.prepend(li);
+        input.value = "";
+      });
+    </script>
+  </body>
+</html>
